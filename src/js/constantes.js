@@ -3,10 +3,10 @@ export const MINIMO_JOGADORES = 1;
 export const TOTAL_CASAS_TABULEIRO = 28;
 
 export const IMAGENS_CENARIOS = {
-  titulo: '/src/assets/images/cenario_titulo_1796077678562.jpg',
-  vila: '/src/assets/images/cenario_vila_1796077680004.jpg',
-  oficina: '/src/assets/images/cenario_oficina_1796077680573.jpg',
-  vitoria: '/src/assets/images/cenario_vitoria_1796077680742.jpg',
+  titulo: './src/assets/images/cenario_titulo_1796077678562.jpg',
+  vila: './src/assets/images/cenario_vila_1796077680004.jpg',
+  oficina: './src/assets/images/cenario_oficina_1796077680573.jpg',
+  vitoria: './src/assets/images/cenario_vitoria_1796077680742.jpg',
 };
 
 export const PERSONAGENS = [

@@ -1011,8 +1011,7 @@ select:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background-color: rgba(6, 17, 30, 0.52);
-  backdrop-filter: blur(2px);
+  background-color: rgba(6, 17, 30, 0.56);
 }
 
 .cartao-resultado-board {

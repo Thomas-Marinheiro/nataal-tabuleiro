@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import {
   ACESSORIOS,
   CORES_TRAJE,
@@ -50,6 +49,24 @@ const DESAFIOS_DE_CASA = [
   },
 ];
 
+function randomIntSeguro(min, max) {
+  const intervalo = max - min;
+  const buf = new Uint32Array(1);
+  const limite = Math.floor(0x100000000 / intervalo) * intervalo;
+  let valor = 0;
+  do {
+    globalThis.crypto.getRandomValues(buf);
+    valor = buf[0];
+  } while (valor >= limite);
+  return min + (valor % intervalo);
+}
+
+function randomHexSeguro(bytes) {
+  const arr = new Uint8Array(bytes);
+  globalThis.crypto.getRandomValues(arr);
+  return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export function normalizarCodigoSala(codigo) {
   return String(codigo ?? '')
     .trim()
@@ -62,7 +79,7 @@ export function gerarCodigoSala(salasExistentes = new Map()) {
   for (let tentativa = 0; tentativa < 20; tentativa++) {
     let codigo = '';
     for (let i = 0; i < 6; i++) {
-      codigo += ALFABETO_SALA[crypto.randomInt(0, ALFABETO_SALA.length)];
+      codigo += ALFABETO_SALA[randomIntSeguro(0, ALFABETO_SALA.length)];
     }
     if (!salasExistentes.has(codigo)) {
       return codigo;
@@ -72,12 +89,12 @@ export function gerarCodigoSala(salasExistentes = new Map()) {
 }
 
 function gerarTokenSessao() {
-  return crypto.randomBytes(24).toString('hex');
+  return randomHexSeguro(24);
 }
 
 function criarParticipanteSala(indice, nomeSugerido) {
   return {
-    id: `jog_${indice + 1}_${crypto.randomBytes(3).toString('hex')}`,
+    id: `jog_${indice + 1}_${randomHexSeguro(3)}`,
     tokenSessao: gerarTokenSessao(),
     nome: nomeSugerido,
     personagem: PERSONAGENS[indice % PERSONAGENS.length].id,
@@ -269,7 +286,7 @@ export function reiniciarPartidaSala(sala, jogadorId) {
 
 function registrarLogSala(estado, tipo, mensagem) {
   estado.historico.unshift({
-    id: `log_${Date.now()}_${crypto.randomBytes(2).toString('hex')}`,
+    id: `log_${Date.now()}_${randomHexSeguro(2)}`,
     rodada: estado.rodadaAtual,
     tipo,
     mensagem,
@@ -284,7 +301,7 @@ function concluirTurnoSala(sala, feedback, detalhes = {}) {
   const jogAtual = detalhes.jogador || estado.jogadores[estado.indiceJogadorAtual];
   const casaAlvo = detalhes.casa || estado.tabuleiro[jogAtual.posicao];
   const resumoJogada = {
-    id: `jog_${Date.now()}_${crypto.randomBytes(2).toString('hex')}`,
+    id: `jog_${Date.now()}_${randomHexSeguro(2)}`,
     origem: detalhes.origem || 'casa',
     jogadorId: jogAtual.id,
     jogadorNome: jogAtual.nome,
@@ -365,7 +382,7 @@ export function executarRolagemNaSala(sala, jogadorId, dadoForcado = null) {
     return { ok: true };
   }
 
-  const dado = dadoForcado ?? crypto.randomInt(1, 7);
+  const dado = dadoForcado ?? randomIntSeguro(1, 7);
   estado.ultimoDado = dado;
   jogador.turnosJogados += 1;
   const posicaoInicial = jogador.posicao;
@@ -384,7 +401,7 @@ export function executarRolagemNaSala(sala, jogadorId, dadoForcado = null) {
       carta,
     };
     sala.ultimaJogada = {
-      id: `jog_${Date.now()}_${crypto.randomBytes(2).toString('hex')}`,
+      id: `jog_${Date.now()}_${randomHexSeguro(2)}`,
       origem: 'pendente',
       dado,
       jogadorId: jogador.id,
@@ -409,14 +426,14 @@ export function executarRolagemNaSala(sala, jogadorId, dadoForcado = null) {
   }
 
   if (efeito.acao === 'desafio_casa') {
-    const desafio = DESAFIOS_DE_CASA[crypto.randomInt(0, DESAFIOS_DE_CASA.length)];
+    const desafio = DESAFIOS_DE_CASA[randomIntSeguro(0, DESAFIOS_DE_CASA.length)];
     sala.pendenciaAtual = {
       tipo: 'desafio_casa',
       jogadorId: jogador.id,
       desafio,
     };
     sala.ultimaJogada = {
-      id: `jog_${Date.now()}_${crypto.randomBytes(2).toString('hex')}`,
+      id: `jog_${Date.now()}_${randomHexSeguro(2)}`,
       origem: 'pendente',
       dado,
       jogadorId: jogador.id,

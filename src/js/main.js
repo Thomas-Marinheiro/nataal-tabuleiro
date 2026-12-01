@@ -46,10 +46,11 @@ function normalizarCodigoLink(codigo) {
 
 function atualizarUrlSala(codigo) {
   if (!window.history?.replaceState) return;
+  const basePath = window.location.pathname || '/';
   if (codigo) {
-    window.history.replaceState(null, '', `/?sala=${encodeURIComponent(codigo)}`);
+    window.history.replaceState(null, '', `${basePath}?sala=${encodeURIComponent(codigo)}`);
   } else if (window.location.search.includes('sala=')) {
-    window.history.replaceState(null, '', '/');
+    window.history.replaceState(null, '', basePath);
   }
 }
 
@@ -122,6 +123,13 @@ const clienteOnline = criarClienteOnline({
   onStatusConexao: (status) => {
     const anterior = statusConexaoOnline;
     statusConexaoOnline = status;
+    if (
+      telaAtual === 'online-entry' &&
+      (status === 'conectando' || status === 'erro' || anterior === 'conectando')
+    ) {
+      renderizarLobbyOnline();
+      return;
+    }
     if (
       telaAtual === 'online-lobby' &&
       (status === 'reconectando' || (anterior === 'reconectando' && status === 'conectado'))

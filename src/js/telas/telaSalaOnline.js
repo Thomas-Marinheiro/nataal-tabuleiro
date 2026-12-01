@@ -34,7 +34,7 @@ export function renderizarTelaSalaOnline(container, contexto) {
   let avisoCopia = '';
 
   function gerarLinkConvite(codigo) {
-    return `${window.location.origin}/?sala=${encodeURIComponent(codigo)}`;
+    return `${window.location.origin}${window.location.pathname}?sala=${encodeURIComponent(codigo)}`;
   }
 
   function renderizarSemSala() {
@@ -65,8 +65,13 @@ export function renderizarTelaSalaOnline(container, contexto) {
                 <label for="input-host-nome" class="campo-rotulo">Seu Nome de Ajudante</label>
                 <input id="input-host-nome" type="text" maxlength="18" class="campo-entrada" value="Estrela" required />
               </div>
-              <button type="submit" id="btn-criar-sala" class="btn-primario-natal btn-grande">
-                Criar Sala e Gerar Link
+              <button
+                type="submit"
+                id="btn-criar-sala"
+                class="btn-primario-natal btn-grande"
+                ${statusConexao === 'conectando' ? 'disabled' : ''}
+              >
+                ${statusConexao === 'conectando' ? 'Criando Sala...' : 'Criar Sala e Gerar Link'}
               </button>
             </form>
           </section>
@@ -93,12 +98,18 @@ export function renderizarTelaSalaOnline(container, contexto) {
                 />
               </div>
               ${erroSala ? `<p class="msg-erro" role="alert">${escaparHtml(erroSala)}</p>` : ''}
-              <button type="submit" id="btn-entrar-sala" class="btn-secundario-natal btn-grande">
-                Entrar na Sala
+              <button
+                type="submit"
+                id="btn-entrar-sala"
+                class="btn-secundario-natal btn-grande"
+                ${statusConexao === 'conectando' ? 'disabled' : ''}
+              >
+                ${statusConexao === 'conectando' ? 'Conectando...' : 'Entrar na Sala'}
               </button>
             </form>
           </section>
         </div>
+        ${erroSala ? `<div class="faixa-erro-online" role="alert" style="margin-top: 16px;">${escaparHtml(erroSala)}</div>` : ''}
       </section>
     `;
 
