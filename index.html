@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missão: Salvar o Natal</title>
+    <meta
+      name="description"
+      content="Jogo de tabuleiro digital natalino multiplayer local para até 10 jogadores, com personagens personalizáveis, cartas temáticas e missão cooperativa."
+    />
+    <meta property="og:title" content="Missão: Salvar o Natal" />
+    <meta
+      property="og:description"
+      content="Recupere os presentes perdidos pela Vila Natalina e ajude o Papai Noel a salvar o Natal!"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/css/styles.css" />
+  </head>
+  <body data-state="title">
+    <canvas id="canvas-neve" class="neve-fundo" aria-hidden="true"></canvas>
+
+    <div id="app" class="app-raiz">
+      <main id="palco-principal" class="palco-principal"></main>
+    </div>
+
+    <div id="camada-modal" class="camada-modal" hidden></div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
